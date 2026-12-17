@@ -18,7 +18,8 @@ published by Akaflieg Freiburg. Sibling project and template: "Add Times"
   top-level `CMakeLists.txt` (`APP_ID`, `APP_ID_APPLE`).
 - Clock font: the system default, with the OpenType feature `tnum` (tabular digits, so
   clocks do not jitter; `Style.clockFontFeatures`). Airbus B612 was bundled earlier and
-  dropped.
+  dropped. The large clock texts use `renderType: Text.CurveRendering`; the default
+  distance-field rendering makes curves visibly polygonal at large sizes.
 - Languages: English source + cs de es fr it pl pt (`APP_LANGUAGES` in the top-level
   `CMakeLists.txt`).
 

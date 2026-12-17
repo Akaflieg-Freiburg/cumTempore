@@ -87,6 +87,7 @@ Item {
             fontSizeMode: Text.Fit
             font.features: Style.clockFontFeatures
             font.pixelSize: 1000
+            renderType: Text.CurveRendering
             minimumPixelSize: 8
             text: (view.overtime ? "−" : "") + (Math.abs(view.timer.displaySeconds) >= 3600 ? "00:00:00" : "00:00")
         }
@@ -98,6 +99,7 @@ Item {
 
             font.features: Style.clockFontFeatures
             font.pixelSize: template.fontInfo.pixelSize
+            renderType: Text.CurveRendering
             color: view.accentColor
             text: view.format(view.timer.displaySeconds)
 

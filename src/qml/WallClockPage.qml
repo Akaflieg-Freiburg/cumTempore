@@ -46,6 +46,7 @@ Item {
         fontSizeMode: Text.Fit
         font.features: Style.clockFontFeatures
         font.pixelSize: 2000
+        renderType: Text.CurveRendering
         minimumPixelSize: 8
 
         color: Style.teal

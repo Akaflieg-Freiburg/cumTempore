@@ -88,6 +88,7 @@ Item {
             fontSizeMode: Text.Fit
             font.features: Style.clockFontFeatures
             font.pixelSize: 400
+            renderType: Text.CurveRendering
             minimumPixelSize: 8
 
             text: view.displayText()
