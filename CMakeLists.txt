@@ -30,6 +30,15 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Linux" OR CMAKE_SYSTEM_NAME MATCHES "BSD")
     find_package(Qt6 REQUIRED COMPONENTS DBus)
 endif ()
 
+# Qt 6.12.0 on Android does not resize the window when the device is rotated
+# while the app is starting up, leaving the GUI cut off. Fixed in Qt 6.12.1.
+if (ANDROID AND Qt6_VERSION VERSION_EQUAL 6.12.0)
+    message(FATAL_ERROR
+        "Qt 6.12.0 is not supported on Android: when the device is rotated while "
+        "the app is starting up, the window keeps its old size and the GUI is cut "
+        "off. Use Qt 6.12.1 or later (CI pins the version in .github/qt-version).")
+endif ()
+
 set(QT_QML_GENERATE_QMLLS_INI ON)
 qt_standard_project_setup(REQUIRES 6.9 I18N_TRANSLATED_LANGUAGES ${APP_LANGUAGES})
 qt_policy(SET QTP0001 NEW)

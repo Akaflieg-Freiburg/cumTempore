@@ -47,9 +47,11 @@ Window {
     minimumWidth: 320
     minimumHeight: 240 + menuBarHeight
 
-    // iOS: draw below the status bar and home indicator; the content respects
-    // the safe area margins itself.
-    flags: (Qt.platform.os === "ios") ? Qt.ExpandedClientAreaHint : Qt.Window
+    // iOS and Android: draw below the status bar, navigation bar and home
+    // indicator; the content respects the safe area margins itself. Without
+    // this flag, Qt ≥ 6.12.1 places the maximized window on Android below the
+    // status bar, so the teal rectangle below cannot paint the status bar.
+    flags: (Qt.platform.os === "ios" || Qt.platform.os === "android") ? Qt.ExpandedClientAreaHint : Qt.Window
 
     title: Application.displayName
     color: (swipeView.currentIndex === 1) ? timerPage.pageColor : Style.background

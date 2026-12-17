@@ -25,7 +25,9 @@ published by Akaflieg Freiburg. Sibling project and template: "Add Times"
 
 ## Build
 
-Qt ≥ 6.9, CMake ≥ 3.21 (presets need ≥ 3.25), C++20. Qt kits are located through
+Qt ≥ 6.9, CMake ≥ 3.21 (presets need ≥ 3.25), C++20. Android refuses Qt 6.12.0 (window not
+resized when rotated during startup); with Qt ≥ 6.12.1 the window needs
+`Qt.ExpandedClientAreaHint` on Android, or the status bar is not painted teal. Qt kits are located through
 environment variables: `Qt6_DIR_LINUX`, `Qt6_DIR_BASE` (Android kits live in
 `$Qt6_DIR_BASE/android_*`), `Qt6_DIR_WASM`, plus `ANDROID_SDK_ROOT`, `ANDROID_NDK_ROOT`
 and `QT_ANDROID_KEYSTORE_*` for signed Android builds.
